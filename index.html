@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Joly</title>
+  <link rel="'icon" herf="img/logo_icon.png"></link>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b0b0b;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* SCROLL BAR */
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:gold;
+      border-radius:20px;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:gold;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:gold;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover::after{
+      width:100%;
+    }
+
+    /* MOBILE MENU */
+    .menu-btn{
+      display:none;
+      font-size:32px;
+      color:gold;
+      cursor:pointer;
+    }
+
+    .mobile-menu{
+      display:none;
+      flex-direction:column;
+      position:absolute;
+      top:90px;
+      right:20px;
+      background:#111;
+      width:220px;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .mobile-menu a{
+      color:white;
+      text-decoration:none;
+      padding:15px;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .mobile-menu a:hover{
+      background:gold;
+      color:black;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:120px 8%;
+      gap:50px;
+      flex-wrap:wrap;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:gold;
+      filter:blur(180px);
+      opacity:0.08;
+      top:-100px;
+      right:-100px;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-text h3{
+      color:gold;
+      margin-bottom:15px;
+      letter-spacing:3px;
+    }
+
+    .hero-text h1{
+      font-size:70px;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+
+    .hero-text p{
+      color:#bbb;
+      line-height:1.9;
+      margin-bottom:35px;
+      max-width:600px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      border:2px solid gold;
+      color:gold;
+      text-decoration:none;
+      border-radius:40px;
+      transition:0.4s;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      background:gold;
+      color:black;
+      transform:translateY(-5px);
+      box-shadow:0 0 25px gold;
+    }
+
+    .hero-img{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      min-width:300px;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .hero-img img{
+      width:380px;
+      height:500px;
+      object-fit:cover;
+      border-radius:30px;
+      border:2px solid rgba(255,215,0,0.4);
+      box-shadow:0 0 40px rgba(255,215,0,0.15);
+    }
+
+    /* SECTION */
+    section{
+      padding:100px 8%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:45px;
+      margin-bottom:60px;
+      color:gold;
+    }
+
+    /* ABOUT */
+    .about-box{
+      background:#111;
+      padding:40px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,0.08);
+      line-height:2;
+      color:#bbb;
+      transition:0.4s;
+    }
+
+    .about-box:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(255,215,0,0.1);
+    }
+    /* education */
+    .education-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.education-card{
+  background:#111;
+  padding:35px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+    /* SKILLS */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .skill{
+      background:#111;
+      padding:30px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s;
+    }
+
+    .skill:hover{
+      transform:translateY(-10px);
+      border-color:gold;
+      box-shadow:0 0 25px rgba(255,215,0,0.15);
+    }
+
+    .skill h3{
+      color:gold;
+      margin-bottom:15px;
+    }
+/* work */
+    .work-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.work-card{
+  background:#111;
+  padding:30px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,0.08);
+  transition:0.3s;
+}
+
+.work-card:hover{
+  transform:translateY(-10px);
+  border-color:gold;
+  box-shadow:0 0 25px rgba(255,215,0,0.2);
+}
+
+.work-card h3{
+  color:gold;
+  margin-bottom:10px;
+}
+
+.work-card p{
+  color:#bbb;
+  margin-bottom:15px;
+}
+
+.work-card ul{
+  color:#ddd;
+  padding-left:18px;
+}
+
+    /* PROJECTS */
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project{
+      background:#111;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .project:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 35px rgba(255,215,0,0.15);
+    }
+
+    .project img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content h3{
+      color:gold;
+      margin-bottom:10px;
+    }
+
+    .project-content p{
+      color:#bbb;
+      line-height:1.8;
+    }
+
+    /* CONTACT */
+    .contact-box{
+      text-align:center;
+      background:#111;
+      padding:50px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-box p{
+      color:#bbb;
+      margin-bottom:30px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials a{
+      width:55px;
+      height:55px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      border-radius:50%;
+      border:1px solid gold;
+      color:gold;
+      text-decoration:none;
+      transition:0.4s;
+      font-size:20px;
+    }
+
+    .socials a:hover{
+      background:gold;
+      color:black;
+      transform:translateY(-8px);
+      box-shadow:0 0 25px gold;
+    }
+
+    footer{
+      padding:25px;
+      text-align:center;
+      color:#777;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-20px);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+
+      nav ul{
+        display:none;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:48px;
+      }
+
+      .hero-img img{
+        width:300px;
+        height:420px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+
+    <div class="logo">JOLY</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#mywork">My Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      
+    </ul>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#mywork">My Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+
+      <h3></h3>
+
+      <h1>AI <br>engineering</h1>
+
+      <p>
+        Learning to build the future, one model at a time. Currently exploring the world of Machine Learning and Neural Networks to transform data into smart solutions.
+      
+      </p>
+
+      <!-- <a href="#" class="btn">View Projects</a> -->
+       <a href="#projects" class="btn">View Projects</a>
+
+    </div>
+
+    <div class="hero-img">
+      <img src="C:\joly's proto\WhatsApp Image 2026-05-07 at 10.45.56 PM.jpeg" alt="">
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+
+    <h2 class="title">About Me</h2>
+
+    <div class="about-box">
+        AI Engineer
+
+Dedicated to transforming complex data challenges into intelligent, scalable solutions. I combine deep technical expertise in Deep Learning with a focus on system reliability and performance. By leveraging a strong background in Neural Networks and automated pipelines, I build AI systems that aren't just accurate, but are designed to scale and adapt to evolving data environments.
+
+    </div>
+
+  </section>
+        <!-- education -->
+  <section id="education">
+
+  <h2 class="title">Education</h2>
+
+  <div class="education-container">
+
+    <div class="education-card">
+
+      <div class="education-year">
+        2023 | 2027
+      </div>
+
+      <h3>
+        Artificail Intelligence
+      </h3>
+
+      <h4>
+        School of Artificail Intelligence & Data Managment
+      </h4>
+
+      <p>
+        Studying Artificail Intelligence and Machine Learning.
+        Passionate about exploring neural nets,
+        and building the foundation of intelligent systems.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+
+    <h2 class="title">Skills</h2>
+
+    <div class="skills">
+
+      <div class="skill">
+        <h3>AI & Machine Learning</h3>
+        <p> Learning the fundamentals of how machines learn from data, focusing on understanding algorithms and model logic from the ground up.</p>
+      </div>
+
+      <div class="skill">
+        <h3>Data Analysis</h3>
+        <p> Exploring how to clean, process, and visualize data to find meaningful patterns before feeding them into intelligent systems.</p>
+      </div>
+
+      
+      <div class="skill">
+        <h3>Pattern Recognition</h3>
+        <p>Learning to identify hidden structures and trends within raw datasets.</p>
+      </div>
+
+      <div class="skill">
+        <h3>Python Engineering</h3>
+        <p>Using Python as a primary tool to implement algorithms, with a focus on writing structured and readable technical code.</p>
+      </div>
+
+      <div class="skill">
+        <h3>Programming languages</h3>
+        <p>Python, C++, Java, HTML, CSS, JavaScript </p>
+      </div>
+
+    </div>
+
+  </section>
+
+    <!-- work -->
+
+    <section id="mywork">
+
+  <h2 class="title">My Work</h2>
+
+  <div class="work-container">
+
+    <!-- WORK 1 -->
+    <div class="work-card">
+
+      <h3>Road Damage Detection System</h3>
+
+      <p>
+        Developed an intelligent system using YOLOv8 to automate road damage assessment. The project features a custom Severity Estimation Module that categorizes hazards in real-time, enabling prioritized maintenance and safer infrastructure management.
+
+
+      </p>
+
+
+    </div>
+
+    <!-- WORK 2 -->
+    <div class="work-card">
+
+      <h3>Heart Disease Diagnostic Hub</h3>
+
+      <p>
+    
+     A comprehensive Machine Learning pipeline that analyzes clinical data to predict and group heart disease patterns. The project implements Logistic Regression for diagnosis, Linear Regression for clinical outcome prediction, and K-Means Clustering to uncover hidden patient profiles.
+      </p>
+
+   
+
+    </div>
+
+    <!-- WORK 3 -->
+    <div class="work-card">
+
+      <h3>Feature Extraction & Corner Detection</h3>
+
+      <p>
+        Implementing the Harris Corner Detection algorithm using OpenCV to identify key structural points in images. The system applies grayscale conversion and image dilation to precisely locate and highlight corners, a fundamental step in object recognition and spatial.
+      </p>
+        </div>
+
+      <!-- WORK 4 -->
+    <div class="work-card">
+
+      <h3>Next-Word Prediction Engine</h3>
+
+      <p>
+      
+        Developed a generative language model using Recurrent Neural Networks (LSTM) to predict linguistic sequences. By training on the WikiText-2 corpus, the system learns complex word dependencies and semantic relationships to suggest the most probable next word in a sentence.
+      </p>
+
+
+
+    </div>
+
+
+
+</section>
+<!-- 
+  <section id="mywork">
+
+  <h2 class="title">My Work</h2>
+
+  <div class="work-container"> -->
+
+    <!-- WORK 1 -->
+    <!-- <div class="work-card">
+
+      <h3>E-Commerce Website</h3>
+
+      <p>
+        Full responsive e-commerce website built using HTML, CSS, and JavaScript.
+        Includes product filtering, cart system, and smooth UI animations.
+      </p>
+
+      <ul>
+        <li>Role: Frontend Developer</li>
+        <li>Tools: HTML, CSS, JS</li>
+        <li>Features: Cart, Filters, Responsive UI</li>
+      </ul>
+
+    </div> -->
+
+    <!-- WORK  -->
+    <!-- <div class="work-card">
+
+      <h3>Admin Dashboard</h3>
+
+      <p>
+        Interactive dashboard with charts and analytics for data visualization.
+      </p>
+
+      <ul>
+        <li>Role: UI Developer</li>
+        <li>Tools: HTML, CSS, JS</li>
+        <li>Features: Charts, Dark Mode, Responsive Layout</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section> -->
+
+  <!-- PROJECTS -->
+  <section id="projects">
+
+    <h2 class="title">Projects</h2>
+
+    <div class="projects">
+
+      <div class="project">
+
+        <img src="C:\joly's proto\patern.jpeg">
+
+        <div class="project-content">
+          <h3>Road Damage Detection System</h3>
+          <p>Real-time pothole detection and severity classification using YOLOv8, achieving 96.9% accuracy.</p>
+        </div>
+
+      </div>
+
+      <div class="project">
+
+        <img src="C:\joly's proto\cv2.jpeg">
+        <div class="project-content">
+          <h3>Image Segmentation via Otsu’s Thresholding</h3>
+          <p>separation and object segmentation using Otsu’s thresholding techniques.</p>
+        </div>
+
+      </div>
+
+      
+      <div class="project">
+
+        <img src="C:\joly's proto\robotic.jpeg">
+        <div class="project-content">
+          <h3>Autonomous Obstacle-Avoiding Robot</h3>
+          <p>An autonomous robotic car that uses Ultrasonic sensing for real-time obstacle detection and intelligent path correction.</p>
+        </div>
+
+      </div>
+
+
+      <div class="project">
+
+        <img src="C:\joly's proto\cv.jpeg">
+
+        <div class="project-content">
+          <h3>Feature Extraction & Corner Detection</h3>
+          <p>Identifying key image features through Harris Corner Detection and spatial analysis.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <h2 class="title">Contact</h2>
+
+    <div class="contact-box">
+
+      <p>
+        Let's build something beautiful together.
+      </p>
+
+      <div class="socials">
+        <a href="jolyhany0@gmail.com">@</a>
+        <a href="https://www.linkedin.com/in/joly-hany-416889385/">in</a>
+        <a href="https://github.com/jolyhany">GH</a>
+        <a href="tel:+01222604002">📞</a>
+        
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+   
+  </footer>
+
+  <script>
+
+    function toggleMenu(){
+
+      let menu = document.getElementById("mobileMenu");
+
+      if(menu.style.display === "flex"){
+        menu.style.display = "none";
+      }
+
+      else{
+        menu.style.display = "flex";
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
